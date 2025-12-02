@@ -1,0 +1,72 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MiDiarioDeBienestar.ListaRegistrosPage"
+             Title="Registros Guardados">
+
+    <!-- Fondo degradado llamativo -->
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#FF9A8B" Offset="0.0" />
+            <GradientStop Color="#FF6A88" Offset="0.5" />
+            <GradientStop Color="#A1C4FD" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- Título principal -->
+            <Label Text="✨ Mi Diario de Bienestar ✨"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center" />
+
+            <!-- Lista de registros -->
+            <CollectionView x:Name="registrosView">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame CornerRadius="20"
+                               Padding="15"
+                               Margin="10"
+                               BackgroundColor="#FFFFFFDD"
+                               HasShadow="True">
+
+                            <VerticalStackLayout Spacing="10">
+                                <Label Text="{Binding Fecha, StringFormat='{0:dd/MM/yyyy}'}"
+                                       FontAttributes="Bold"
+                                       FontSize="20"
+                                       TextColor="#2C3E50" />
+
+                                <Label Text="{Binding Nota}"
+                                       FontSize="16"
+                                       TextColor="#444"
+                                       LineBreakMode="WordWrap" />
+
+                                <HorizontalStackLayout Spacing="15">
+                                    <Label Text="💪 Actividad:"
+                                           FontAttributes="Bold"
+                                           TextColor="#2C3E50" />
+                                    <Label Text="{Binding NivelActividad}" TextColor="#27AE60" />
+
+                                    <Label Text="⚡ Energía:"
+                                           FontAttributes="Bold"
+                                           TextColor="#2C3E50" />
+                                    <Label Text="{Binding NivelEnergia}" TextColor="#2980B9" />
+                                </HorizontalStackLayout>
+
+                                <Button Text="Eliminar"
+                                        Clicked="OnEliminarClicked"
+                                        BackgroundColor="#E74C3C"
+                                        TextColor="White"
+                                        CornerRadius="12"
+                                        HorizontalOptions="End" />
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

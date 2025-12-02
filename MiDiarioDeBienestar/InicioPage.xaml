@@ -1,0 +1,40 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MiDiarioDeBienestar.InicioPage"
+             Title="Inicio">
+
+    <!-- Fondo degradado motivacional -->
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#FF9A8B" Offset="0.0" />
+            <GradientStop Color="#FF6A88" Offset="0.5" />
+            <GradientStop Color="#A1C4FD" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <VerticalStackLayout Padding="30" Spacing="25" VerticalOptions="Center">
+
+        <!-- Saludo personalizado -->
+        <Label x:Name="saludoLabel"
+               Text="¡Bienvenido!"
+               FontSize="28"
+               FontAttributes="Bold"
+               TextColor="White"
+               HorizontalOptions="Center" />
+
+        <!-- Mensaje motivacional dentro de una tarjeta -->
+        <Frame CornerRadius="20"
+               Padding="20"
+               BackgroundColor="#FFFFFFCC"
+               HasShadow="True">
+
+            <Label Text="Hoy es un buen día para cuidar tu bienestar 🌸"
+                   FontSize="20"
+                   HorizontalOptions="Center"
+                   TextColor="#2C3E50"
+                   HorizontalTextAlignment="Center" />
+        </Frame>
+
+    </VerticalStackLayout>
+</ContentPage>
+

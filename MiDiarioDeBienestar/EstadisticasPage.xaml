@@ -1,0 +1,68 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MiDiarioDeBienestar.EstadisticasPage"
+             Title="Estadísticas">
+
+    <!-- Fondo degradado motivacional -->
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#A1C4FD" Offset="0.0" />
+            <GradientStop Color="#C2E9FB" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <VerticalStackLayout Padding="30" Spacing="25">
+
+        <!-- Título -->
+        <Label Text="📊 Resumen Semanal"
+               FontSize="26"
+               FontAttributes="Bold"
+               TextColor="White"
+               HorizontalOptions="Center" />
+
+        <!-- Promedio actividad -->
+        <Frame CornerRadius="15"
+               Padding="15"
+               BackgroundColor="#FFFFFFCC"
+               HasShadow="True">
+            <Label x:Name="promedioActividadLabel"
+                   Text="Promedio actividad física"
+                   FontSize="20"
+                   TextColor="#2C3E50"
+                   HorizontalOptions="Center" />
+        </Frame>
+
+        <!-- Promedio energía -->
+        <Frame CornerRadius="15"
+               Padding="15"
+               BackgroundColor="#FFFFFFCC"
+               HasShadow="True">
+            <Label x:Name="promedioEnergiaLabel"
+                   Text="Promedio energía"
+                   FontSize="20"
+                   TextColor="#2C3E50"
+                   HorizontalOptions="Center" />
+        </Frame>
+
+        <!-- Progreso semanal -->
+        <Frame CornerRadius="15"
+               Padding="20"
+               BackgroundColor="#FFFFFFCC"
+               HasShadow="True">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Progreso semanal"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="#2C3E50"
+                       HorizontalOptions="Center" />
+                <ProgressBar x:Name="progresoSemanal"
+                             Progress="0"
+                             HeightRequest="25"
+                             BackgroundColor="LightGray"
+                             ProgressColor="#27AE60" />
+            </VerticalStackLayout>
+        </Frame>
+
+    </VerticalStackLayout>
+</ContentPage>
+

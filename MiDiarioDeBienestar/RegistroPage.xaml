@@ -1,0 +1,88 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MiDiarioDeBienestar.RegistroPage"
+             Title="Registro Diario">
+
+    <!-- Fondo degradado llamativo -->
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#FF9A8B" Offset="0.0" />
+            <GradientStop Color="#FF6A88" Offset="0.5" />
+            <GradientStop Color="#A1C4FD" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- Título -->
+            <Label Text="📝 Registro Diario"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center" />
+
+            <!-- Selector de fecha -->
+            <Frame CornerRadius="15" Padding="10" BackgroundColor="#FFFFFFCC">
+                <DatePicker x:Name="datePicker"
+                            Format="dd/MM/yyyy" />
+            </Frame>
+
+            <!-- Nota del día -->
+            <Frame CornerRadius="15" Padding="10" BackgroundColor="#FFFFFFCC">
+                <Editor x:Name="editorNota"
+                        Placeholder="Escribe cómo te fue hoy..."
+                        AutoSize="TextChanges"
+                        HeightRequest="120"
+                        FontSize="16"
+                        TextColor="#2C3E50" />
+            </Frame>
+
+            <!-- Actividad física -->
+            <Frame CornerRadius="15" Padding="15" BackgroundColor="#FFFFFFCC">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="💪 Actividad física (0-10)"
+                           FontAttributes="Bold"
+                           TextColor="#2C3E50" />
+                    <Slider x:Name="activitySlider"
+                            Minimum="0"
+                            Maximum="10"
+                            ValueChanged="OnSliderValueChanged" />
+                    <ProgressBar x:Name="progressActividad"
+                                 Progress="0"
+                                 HeightRequest="20"
+                                 BackgroundColor="LightGray"
+                                 ProgressColor="MediumSeaGreen" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Energía -->
+            <Frame CornerRadius="15" Padding="15" BackgroundColor="#FFFFFFCC">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="⚡ Nivel de energía (1-5)"
+                           FontAttributes="Bold"
+                           TextColor="#2C3E50" />
+                    <Stepper x:Name="energyStepper"
+                             Minimum="1"
+                             Maximum="5"
+                             Increment="1"
+                             ValueChanged="OnEnergyStepperValueChanged" />
+                    <Label x:Name="energyValueLabel"
+                           Text="Energía: 1"
+                           FontSize="16"
+                           TextColor="#2980B9" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Botón guardar -->
+            <Button Text="Guardar registro"
+                    Clicked="OnGuardarClicked"
+                    BackgroundColor="#2196F3"
+                    TextColor="White"
+                    CornerRadius="12"
+                    FontSize="18"
+                    HorizontalOptions="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

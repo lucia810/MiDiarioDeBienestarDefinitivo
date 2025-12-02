@@ -1,0 +1,41 @@
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:local="clr-namespace:MiDiarioDeBienestar"
+       x:Class="MiDiarioDeBienestar.AppShell">
+
+    <!-- Plantilla personalizada para los elementos del menú -->
+    <Shell.ItemTemplate>
+        <DataTemplate>
+            <Grid Padding="10" ColumnDefinitions="50, *" RowDefinitions="Auto">
+                <!-- Icono más grande -->
+                <Image Source="{Binding FlyoutIcon}"
+                       WidthRequest="40"
+                       HeightRequest="40"
+                       VerticalOptions="Center" />
+                <!-- Texto -->
+                <Label Grid.Column="1"
+                       Text="{Binding Title}"
+                       FontSize="20"
+                       VerticalOptions="Center"
+                       TextColor="Black" />
+            </Grid>
+        </DataTemplate>
+    </Shell.ItemTemplate>
+
+    <FlyoutItem Title="Inicio" FlyoutIcon="home.png">
+        <ShellContent ContentTemplate="{DataTemplate local:InicioPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Registro Diario" FlyoutIcon="registro.png">
+        <ShellContent ContentTemplate="{DataTemplate local:RegistroPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Estadísticas" FlyoutIcon="estadistica.jpg">
+        <ShellContent ContentTemplate="{DataTemplate local:EstadisticasPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Registros Guardados" FlyoutIcon="lista.png">
+        <ShellContent ContentTemplate="{DataTemplate local:ListaRegistrosPage}" />
+    </FlyoutItem>
+</Shell>
+
